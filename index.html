@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20324a">
+<meta name="description" content="Biblioteca personal para buscar y estudiar mensajes de William Branham.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Estudio del Mensaje</title>
+<style>
+:root{color-scheme:light;--navy:#20324a;--blue:#315d83;--bg:#f4f6f8;--card:#fff;--ink:#17212d;--muted:#667487;--line:#e1e6ec;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 18px 18px}header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d6e0ea;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 15px}
+button,.button{border:0;border-radius:11px;padding:11px 12px;background:var(--blue);color:#fff;font-weight:650;font-size:14px;cursor:pointer}
+.tabs button{background:#e5eaf0;color:#34465a;padding:10px 4px}.tabs button.active{background:var(--navy);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #17212d08}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 5px}
+label{display:block;font-size:13px;font-weight:650;color:#425166;margin:10px 0 5px}
+input,textarea,select{width:100%;border:1px solid #cbd4df;border-radius:10px;padding:12px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:180px;resize:vertical}small,.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:110px}
+.secondary{background:#e8edf2;color:#25384d}.danger{background:#a83232}.success{color:var(--green)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item p{margin:5px 0 0;color:#3e4b5a;font-size:14px}
+.tag{display:inline-block;background:#eaf0f5;border-radius:20px;padding:3px 8px;font-size:11px;color:#42566c;margin:3px 3px 0 0}
+.hidden{display:none!important}.paragraph{white-space:pre-wrap;padding:12px 0;border-bottom:1px solid var(--line)}.paragraph strong{color:var(--blue)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:var(--muted);backdrop-filter:blur(8px)}
+#notice{position:sticky;top:0;z-index:5;background:#eaf4ee;color:#165c39;padding:9px 14px;text-align:center;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<header><h1>Estudio del Mensaje</h1><p>Biblioteca personal · búsqueda y estudio sin conexión</p></header>
+<div id="notice"></div>
+<main>
+<nav class="tabs" aria-label="Secciones">
+<button class="active" data-tab="home">Inicio</button><button data-tab="library">Biblioteca</button><button data-tab="import">Importar</button><button data-tab="search">Buscar</button>
+</nav>
+<section id="home" class="panel">
+ <div class="card"><h2>Tu biblioteca</h2><div class="row"><div><h2 id="count" style="font-size:28px;margin:0">0</h2><small>mensajes guardados</small></div><div><h2 id="pcount" style="font-size:28px;margin:0">0</h2><small>párrafos guardados</small></div></div></div>
+ <div class="card"><h2>Empezar</h2><p class="muted">Pega texto de Message Hub o importa una tanda de párrafos. Los datos se guardan en este navegador, en este dispositivo.</p><div class="actions"><button onclick="showTab('import')">Importar mensaje</button><button class="secondary" onclick="showTab('library')">Ver biblioteca</button></div></div>
+ <div class="card"><h2>Funciones de esta versión</h2><p>✓ Almacenamiento local<br>✓ Importación de texto por bloques<br>✓ Continuación de párrafos<br>✓ Búsqueda literal<br>✓ Favoritos y lectura por párrafos</p><p class="muted">La descarga automática desde Message Hub y la IA híbrida se incorporarán en versiones posteriores, tras comprobar el acceso y las condiciones de la fuente.</p></div>
+</section>
+<section id="library" class="panel hidden">
+ <div class="card"><h2>Biblioteca</h2><input id="libFilter" placeholder="Filtrar por número o título…"><div id="libraryList"></div></div>
+</section>
+<section id="import" class="panel hidden">
+ <div class="card"><h2>Importar texto</h2>
+ <p class="muted">Pega el encabezado y los párrafos. Puedes importar el mismo mensaje en varias tandas. Ejemplo: <b>56-0805 - LA IGLESIA Y SU CONDICIÓN</b></p>
+ <label for="raw">Texto del mensaje</label><textarea id="raw" placeholder="56-0805 - LA IGLESIA Y SU CONDICIÓN&#10;54 ... texto del párrafo&#10;55 ... texto del párrafo"></textarea>
+ <div class="actions"><button id="importBtn">Analizar e importar</button><button class="secondary" id="clearBtn">Limpiar</button></div>
+ <div id="importResult" class="muted" style="margin-top:10px" aria-live="polite"></div>
+ </div>
+ <div class="card"><h3>Importar archivo de texto</h3><input id="txtFile" type="file" accept=".txt,.text"><p class="muted">En esta primera versión se admite texto plano. La lectura directa de PDF está prevista para una siguiente entrega.</p></div>
+</section>
+<section id="search" class="panel hidden">
+ <div class="card"><h2>Buscar en los mensajes</h2><input id="query" placeholder="Palabra, frase o referencia…"><div id="searchResults"></div></div>
+</section>
+<section id="reader" class="panel hidden">
+ <div class="card"><button class="secondary" onclick="showTab('library')">← Volver a biblioteca</button><div id="readerContent"></div></div>
+</section>
+</main>
+<footer>Estudio del Mensaje · MVP 0.1.0 · Los textos permanecen en este dispositivo</footer>
+<script src="app.js"></script>
+</body></html>

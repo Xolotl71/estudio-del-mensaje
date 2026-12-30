@@ -1,0 +1,17 @@
+{
+  "name": "Estudio del Mensaje",
+  "short_name": "Estudio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#20324a",
+  "description": "Biblioteca personal de mensajes y estudios",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
